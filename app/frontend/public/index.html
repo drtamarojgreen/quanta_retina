@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuantaGraph Workflow Designer</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header><h1>QuantaGraph Workflow Designer</h1><div id="session"></div></header>
+  <main>
+    <aside><h2>Components</h2><form id="workflow-form"><input name="name" value="Untitled workflow" aria-label="Workflow name"><button>Create workflow</button></form><label class="property">Saved workflows<select id="workflow-list"><option value="">Choose workflow</option></select></label><label class="property">Import demo JSON<input id="import-workflow" type="file" accept="application/json,.json"></label><div id="palette"></div></aside>
+    <section><div id="toolbar"><span id="workflow-label">Sign in to load workflows</span><div><button id="connect-nodes" disabled>Connect selected nodes</button> <button id="save-workflow" disabled>Reload</button></div></div><div id="canvas" aria-label="Workflow canvas"></div><section id="summary"></section></section>
+    <aside id="properties"><h2>Node properties</h2><p>Select a node to edit it.</p></aside>
+  </main>
+  <script type="module" src="/src/controllers/editor_controller.js"></script>
+</body>
+</html>

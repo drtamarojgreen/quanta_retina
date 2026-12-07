@@ -40,6 +40,10 @@ This application is designed to be compiled with g++ on a Windows system.
 *   **Press the [spacebar]** to cycle through the three different graph views.
 *   After the final (16-node) graph is displayed, the application will show an exit message. Press any key to close the program.
 
+## Workflow Resource Management Application
+
+The dynamic workflow designer is an MVC frontend in `app/frontend/` backed by a Rails GraphQL application in `app/backend/`. The existing static demo at [docs/index.html](docs/index.html) remains independent. See [backend setup](app/backend/README.md) and [frontend details](app/frontend/README.md).
+
 ## Detailed Purpose
 
 The primary purpose of this application is to demonstrate a method for representing a three-dimensional undirected network graph within the limitations of a standard terminal console. The rendering is done using only basic ASCII characters (`X`, `/`, `\`) and does not rely on colors or special graphics capabilities.
