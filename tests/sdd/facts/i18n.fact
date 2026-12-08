@@ -1,0 +1,40 @@
+fact: i18n
+card: i18n
+requirement: The designer and team chat are fully internationalized in English and Spanish. Every message
+requirement: catalog has the reference locale's keys, with the same parameters and no empty text; every key the
+requirement: code uses exists; frontend catalogs contain no unused keys; and no user-facing text is written straight
+requirement: into views, pages, or backend error messages. (The static demo in docs/ is an English-only showcase.)
+weight: 15
+pass_score: 70
+allowed: 0
+penalty: 2
+catalog: frontend | app/frontend/src/i18n/locales/en.json | json
+catalog: frontend | app/frontend/src/i18n/locales/es.json | json
+catalog: backend | app/backend/config/locales/en.yml | yaml
+catalog: backend | app/backend/config/locales/es.yml | yaml
+placeholder: frontend | \{([a-zA-Z_]+)\}
+placeholder: backend | %\{([a-zA-Z_]+)\}
+uses: frontend | app/frontend/src/**/*.js | \bt\(\s*'([a-z0-9_.]+)'
+uses: frontend | app/frontend/src/**/*.js | \btn\(\s*'([a-z0-9_.]+)' | plural
+uses: frontend | app/frontend/src/**/*.js | \b[a-zA-Z0-9]*Key:\s*'([a-z0-9_.]+)'
+uses: frontend | app/frontend/public/*.html | data-i18n(?:-[a-z-]+)?="([a-z0-9_.]+)"
+uses: backend | app/backend/app/**/*.rb | \b(?:I18n\.)?t\(\s*"([a-z0-9_.]+)"(?!,\s*count:)
+# A count makes Rails pick a plural form, so the key must have its one/other forms.
+uses: backend | app/backend/app/**/*.rb | \b(?:I18n\.)?t\(\s*"([a-z0-9_.]+)",\s*count: | plural
+report_unused: frontend
+include: app/frontend/src/views/**/*.js
+include: app/frontend/src/controllers/**/*.js
+include: app/frontend/src/models/**/*.js
+include: app/frontend/public/*.html
+include: app/backend/app/**/*.rb
+# Literal text in the frontend: element text, labels and attributes, messages, confirmations.
+pattern: untranslated_text | 1 |  | el\(\s*'[a-z0-9]+'\s*,\s*\{[^{}]*\}\s*,\s*['`][A-Za-z]
+pattern: untranslated_text | 1 |  | \b(placeholder|'aria-label'|title|label|textContent|inputLabel)\s*[:=]\s*['`][A-Za-z][^'`]*['`]
+pattern: untranslated_text | 1 |  | \b(message|confirm|alert|showErrorDialog)\(\s*['`][A-Za-z]
+pattern: untranslated_text | 1 |  | throw new Error\(\s*['`][A-Za-z]
+pattern: untranslated_text | 1 |  | <(button|h1|h2|h3|label|strong|a|option|p|span|th|legend|summary)\b(?![^>]*data-i18n)[^>]*>\s*[A-Za-z]
+# Literal messages in the backend.
+pattern: untranslated_message | 1 |  | GraphQL::ExecutionError\.new\(\s*"
+pattern: untranslated_message | 1 |  | render_error\(\s*"
+pattern: untranslated_message | 1 |  | errors\.add\([^,]+,\s*"
+pattern: untranslated_message | 1 |  | (raise|<<)\s+(ArgumentError,\s*|Invalid,\s*\[)?"[A-Z]

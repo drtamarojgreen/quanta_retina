@@ -373,3 +373,58 @@
     stroke-dasharray: 2, 2;
     stroke-width: 2px !important;
 }
+
+/* --- Features of the project designer in app/ (sample data) --- */
+:root { --demo-agentic: #2a78d6; --demo-human: #eb6834; --demo-material: #1baf7a; --demo-ink-2: #4a5568; --demo-warn: #8a4b00; --demo-warn-bg: #fff6e5; }
+.hidden { display: none !important; }
+.demo-features { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 20px; background: #eef3fb; color: #1d2b42; font-size: 13px; border-bottom: 1px solid #d5deec; }
+.demo-features span { background: #fff; border: 1px solid #d5deec; border-radius: 999px; padding: 1px 9px; }
+.demo-features a { margin-left: auto; font-weight: 600; color: #2359a8; }
+/* An inset shadow draws the kind stripe without changing layout, so ports stay where they were. */
+.workflow-node.kind-agentic { box-shadow: inset 4px 0 0 var(--demo-agentic); }
+.workflow-node.kind-human { box-shadow: inset 4px 0 0 var(--demo-human); background-color: #fffaf6; }
+.demo-badges { position: absolute; right: 2px; bottom: 1px; display: flex; gap: 2px; pointer-events: none; }
+.demo-badge { font-size: 9px; font-weight: 700; line-height: 1.4; padding: 0 4px; border-radius: 999px; }
+.demo-badge.cost-standard { color: #5b3cc4; background: #efeafd; }
+.demo-badge.cost-editable { color: #146c43; background: #e5f5ec; }
+.demo-badge.materials { color: #0d5c41; background: #e2f6ee; }
+.palette-node { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.palette-node .demo-badge { font-size: 10px; }
+.demo-note { color: var(--demo-ink-2); font-size: 12px; font-style: italic; }
+.demo-warning { color: var(--demo-warn); background: var(--demo-warn-bg); padding: 6px 8px; border-radius: 6px; font-size: 12px; margin: 6px 0 0; }
+.demo-materials { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 12px; }
+.demo-materials small { display: block; color: var(--demo-ink-2); }
+.timeline-panel { flex-grow: 1; overflow-y: auto; padding: 16px 20px; background: #fcfcfb; }
+.demo-timeline-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.demo-timeline-head h2 { margin: 0; font-size: 18px; }
+.demo-timeline-head p { margin: 4px 0 12px; color: var(--demo-ink-2); font-size: 13px; }
+.demo-legend { list-style: none; display: flex; gap: 14px; margin: 0; padding: 0; font-size: 13px; color: var(--demo-ink-2); }
+.demo-legend li { display: flex; align-items: center; gap: 6px; }
+.demo-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.demo-swatch.agentic, .demo-bar.agentic, .demo-chart .seg.agentic { background: var(--demo-agentic); fill: var(--demo-agentic); }
+.demo-swatch.human, .demo-bar.human, .demo-chart .seg.human { background: var(--demo-human); fill: var(--demo-human); }
+.demo-swatch.material, .demo-chart .seg.material { background: var(--demo-material); fill: var(--demo-material); }
+.demo-gantt { display: grid; gap: 2px; margin-bottom: 12px; }
+.demo-gantt-row { display: grid; grid-template-columns: 210px 1fr; min-height: 30px; align-items: stretch; }
+.demo-gantt-row.axis { min-height: 20px; font-size: 12px; color: #718096; }
+.demo-gantt-label { display: grid; font-size: 13px; padding-right: 8px; }
+.demo-gantt-label small { color: #718096; }
+.demo-gantt-track { position: relative; border-left: 1px solid #c3c2b7; }
+.demo-tick { position: absolute; bottom: 2px; padding-left: 4px; }
+.demo-window { position: absolute; top: 0; bottom: 0; background: #2359a80d; }
+.demo-bar { position: absolute; top: 7px; height: 16px; border-radius: 4px; }
+.demo-bar.conflict { outline: 2px solid var(--demo-warn); outline-offset: 1px; }
+.timeline-panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--demo-ink-2); margin: 16px 0 8px; }
+.demo-dependencies { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 13px; }
+.demo-dependencies li { padding: 6px 8px; border-radius: 6px; background: #f6f8fb; }
+.demo-dependencies li.conflict { background: var(--demo-warn-bg); color: var(--demo-warn); }
+.demo-dependencies small { display: block; color: var(--demo-ink-2); }
+.demo-chart { width: 100%; max-width: 640px; display: block; }
+.demo-chart .grid { stroke: #e1e0d9; } .demo-chart .baseline { stroke: #c3c2b7; }
+.demo-chart .axis { font-size: 11px; fill: #898781; }
+.demo-cost-table { border-collapse: collapse; font-size: 12px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.demo-cost-table th, .demo-cost-table td { padding: 4px 10px; border-bottom: 1px solid #e8ecf2; text-align: right; }
+.demo-cost-table th:first-child { text-align: left; }
+/* The properties panel now has more to show (cost, schedule, materials, timing): let it scroll. */
+.properties-panel { overflow-y: auto; }
+.demo-warning { white-space: normal; overflow-wrap: anywhere; }

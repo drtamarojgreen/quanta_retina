@@ -1,0 +1,41 @@
+fact: hardcoded_text
+card: hardcoded_text
+requirement: Source code does not embed credentials or secrets (including fallback defaults), local endpoints,
+requirement: machine-specific paths, or third-party asset URLs; such values come from configuration or the environment.
+requirement: Test code may use literal test credentials, example addresses, and local endpoints: they are test data.
+weight: 20
+pass_score: 60
+allowed: 0
+penalty: 2
+include: app/backend/app/**/*.rb
+include: app/backend/config/**
+# Locale files hold display text ("Password" is a label, not a secret); the i18n card checks them.
+exclude: app/backend/config/locales/**
+include: app/backend/db/**/*.rb
+include: app/backend/spec/**/*.rb
+include: app/frontend/src/**/*.js
+include: app/frontend/server.js
+include: app/frontend/public/**/*.html
+include: app/frontend/test/**/*.js
+include: app/frontend/e2e/**/*.js
+include: src/**/*.ts
+include: docs/index.html
+include: tests/bdd/**
+include: tests/cypress/**/*.js
+include: tests/*.py
+include: cypress.config.js
+# label | weight | flags | regex
+pattern: credential | 3 | icase | (password|passwd|secret|api_?key|(registration|auth|access|refresh|bearer|api|csrf)_?token)["']?\s*(=|:|=>)\s*["'][^"'\s]{4,}["']
+pattern: secret_fallback | 3 |  | ENV(\.fetch)?\(\s*["'][A-Z0-9_]*(PASSWORD|SECRET|TOKEN|KEY)[A-Z0-9_]*["']\s*,\s*["'][^"']{4,}["']
+pattern: secret_fallback | 2 |  | process\.env\.[A-Z0-9_]*(PASSWORD|SECRET|TOKEN|KEY)[A-Z0-9_]*\s*(\|\||\?\?)\s*["']
+# An endpoint has a port; a bare "http://localhost" is only a URL-parsing base.
+pattern: local_endpoint | 1 | icase | https?://(localhost|127\.0\.0\.1):\d+
+pattern: machine_path | 3 |  | /(root|home|Users)/[A-Za-z0-9_.-]+/
+pattern: third_party_asset | 2 | icase | https?://(?!localhost|127\.)[a-z0-9.-]+\.[a-z]{2,}/[^\s"'`)]+\.(png|jpe?g|gif|svg|webp)
+pattern: email | 1 | icase | [a-z0-9._%+-]+@[a-z0-9-]+\.(com|org|net|io)\b
+allow: app/backend/spec/** | *
+allow: app/frontend/test/** | *
+allow: app/frontend/e2e/** | *
+allow: tests/bdd/** | *
+allow: tests/cypress/** | *
+allow: tests/*.py | *

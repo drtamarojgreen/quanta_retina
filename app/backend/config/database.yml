@@ -5,7 +5,8 @@ default: &default
   host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
   port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
   username: <%= ENV.fetch("DATABASE_USER", "postgres") %>
-  password: <%= ENV.fetch("DATABASE_PASSWORD", "postgres") %>
+  # No default password is committed: export DATABASE_PASSWORD (see docker-compose.resource-management.yml).
+  password: <%= ENV["DATABASE_PASSWORD"] %>
 
 development:
   <<: *default
@@ -18,6 +19,6 @@ test:
 production:
   <<: *default
   database: <%= ENV.fetch("DATABASE_NAME", "quanta_retina_production") %>
-  host: <%= ENV.fetch("DATABASE_HOST") %>
-  username: <%= ENV.fetch("DATABASE_USER") %>
-  password: <%= ENV.fetch("DATABASE_PASSWORD") %>
+  host: <%= ENV.fetch("DATABASE_HOST") if Rails.env.production? %>
+  username: <%= ENV.fetch("DATABASE_USER") if Rails.env.production? %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD") if Rails.env.production? %>

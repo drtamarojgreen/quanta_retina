@@ -1,0 +1,333 @@
+{
+  "project": {
+    "name": "Smart intersection with cameras and LLMs",
+    "currency": "USD",
+    "plannedStartOn": "2027-04-05",
+    "plannedEndOn": "2027-12-17",
+    "description": "A city project to rebuild a signalized intersection with AI cameras and an LLM signal-timing advisor whose changes an engineer signs off. Illustrative sample costs."
+  },
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text_box",
+      "title": "Smart intersection: civil works, cameras, and LLM-assisted signal timing",
+      "left": "40px",
+      "top": "10px"
+    },
+    {
+      "id": "pm",
+      "type": "project_manager",
+      "title": "City project manager",
+      "left": "40px",
+      "top": "80px",
+      "plannedStartOn": "2027-04-05",
+      "plannedEndOn": "2027-12-17",
+      "customRate": {
+        "amount": "24000",
+        "unit": "PER_PROJECT",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "study",
+      "type": "traffic_engineer",
+      "title": "Traffic study and signal design",
+      "left": "260px",
+      "top": "80px",
+      "plannedStartOn": "2027-04-05",
+      "plannedEndOn": "2027-06-25",
+      "customRate": {
+        "amount": "95",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "1152000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "tender",
+      "type": "procurement_officer",
+      "title": "Tender and procurement",
+      "left": "480px",
+      "top": "80px",
+      "plannedStartOn": "2027-05-03",
+      "plannedEndOn": "2027-07-30",
+      "customRate": {
+        "amount": "60",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "720000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "civil",
+      "type": "civil_contractor",
+      "title": "Civil works",
+      "left": "700px",
+      "top": "80px",
+      "plannedStartOn": "2027-08-02",
+      "plannedEndOn": "2027-09-24",
+      "customRate": {
+        "amount": "145000",
+        "unit": "PER_PROJECT",
+        "currency": "USD"
+      },
+      "materials": [
+        {
+          "title": "Signal poles and mast arms",
+          "description": "Galvanized steel, 8 m",
+          "unitCost": "9500",
+          "currency": "USD",
+          "quantity": "4"
+        },
+        {
+          "title": "Conduit and pull boxes",
+          "description": "Trenching materials for the whole intersection",
+          "unitCost": "12000",
+          "currency": "USD",
+          "quantity": "1"
+        },
+        {
+          "title": "Traffic control",
+          "description": "Lane closures and flaggers, per day",
+          "unitCost": "850",
+          "currency": "USD",
+          "quantity": "40"
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "type": "electrician",
+      "title": "Electrical and signal cabinet",
+      "left": "920px",
+      "top": "80px",
+      "plannedStartOn": "2027-09-27",
+      "plannedEndOn": "2027-10-29",
+      "customRate": {
+        "amount": "85",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "1296000",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "Signal controller cabinet",
+          "description": "NEMA TS2 cabinet with controller",
+          "unitCost": "28000",
+          "currency": "USD",
+          "quantity": "1"
+        },
+        {
+          "title": "LED signal heads",
+          "description": "Vehicle and pedestrian heads",
+          "unitCost": "650",
+          "currency": "USD",
+          "quantity": "16"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "type": "it_technician",
+      "title": "Network and backhaul",
+      "left": "920px",
+      "top": "260px",
+      "plannedStartOn": "2027-09-27",
+      "plannedEndOn": "2027-10-22",
+      "customRate": {
+        "amount": "70",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "432000",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "Fiber backhaul",
+          "description": "Connection to the traffic management center",
+          "unitCost": "18500",
+          "currency": "USD",
+          "quantity": "1"
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "type": "vision_model",
+      "title": "Camera detection of vehicles and pedestrians",
+      "left": "1140px",
+      "top": "260px",
+      "plannedStartOn": "2027-11-01",
+      "plannedEndOn": "2027-12-17",
+      "customRate": {
+        "amount": "0.6",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "16243200",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "AI traffic cameras",
+          "description": "4K cameras with on-board detection",
+          "unitCost": "4200",
+          "currency": "USD",
+          "quantity": "4"
+        },
+        {
+          "title": "Edge compute units",
+          "description": "Ruggedized GPU boxes in the cabinet",
+          "unitCost": "3800",
+          "currency": "USD",
+          "quantity": "2"
+        }
+      ]
+    },
+    {
+      "id": "advisor",
+      "type": "llm_agent",
+      "title": "LLM signal-timing advisor",
+      "left": "1140px",
+      "top": "440px",
+      "plannedStartOn": "2027-11-15",
+      "plannedEndOn": "2027-12-17",
+      "customRate": {
+        "amount": "4e-06",
+        "unit": "PER_TOKEN",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "250000000",
+      "estimatedQuantityUnit": "tokens"
+    },
+    {
+      "id": "signoff",
+      "type": "human_reviewer",
+      "title": "Engineer sign-off on timing changes",
+      "left": "1360px",
+      "top": "440px",
+      "plannedStartOn": "2027-11-15",
+      "plannedEndOn": "2027-12-17",
+      "customRate": {
+        "amount": "95",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "288000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "safety",
+      "type": "quanta_ethos",
+      "title": "Safety policy checks",
+      "left": "920px",
+      "top": "620px",
+      "plannedStartOn": "2027-11-15",
+      "plannedEndOn": "2027-12-17"
+    },
+    {
+      "id": "alerts",
+      "type": "quanta_alarma",
+      "title": "Anomaly alerts",
+      "left": "1360px",
+      "top": "260px",
+      "plannedStartOn": "2027-11-01",
+      "plannedEndOn": "2027-12-17"
+    },
+    {
+      "id": "training",
+      "type": "trainer",
+      "title": "Operator training",
+      "left": "1360px",
+      "top": "80px",
+      "plannedStartOn": "2027-12-01",
+      "plannedEndOn": "2027-12-17",
+      "customRate": {
+        "amount": "6000",
+        "unit": "PER_PROJECT",
+        "currency": "USD"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-study-tender",
+      "from": "study",
+      "to": "tender",
+      "type": "data_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-tender-civil",
+      "from": "tender",
+      "to": "civil",
+      "type": "resource_sharing",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-civil-electrical",
+      "from": "civil",
+      "to": "electrical",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-civil-network",
+      "from": "civil",
+      "to": "network",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-electrical-cameras",
+      "from": "electrical",
+      "to": "cameras",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-network-cameras",
+      "from": "network",
+      "to": "cameras",
+      "type": "blue_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-cameras-advisor",
+      "from": "cameras",
+      "to": "advisor",
+      "type": "blue_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-cameras-alerts",
+      "from": "cameras",
+      "to": "alerts",
+      "type": "green_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-advisor-signoff",
+      "from": "advisor",
+      "to": "signoff",
+      "type": "orange_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-safety-advisor",
+      "from": "safety",
+      "to": "advisor",
+      "type": "red_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-signoff-training",
+      "from": "signoff",
+      "to": "training",
+      "type": "data_flow",
+      "dependency": "CONCURRENT"
+    }
+  ]
+}

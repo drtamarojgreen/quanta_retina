@@ -1,11 +1,13 @@
 const { defineConfig } = require("cypress");
-const path = require("path");
 
+// Cypress specs and their run artifacts live under tests/cypress/.
 module.exports = defineConfig({
+  fixturesFolder: false,
+  screenshotsFolder: "tests/cypress/screenshots",
+  videosFolder: "tests/cypress/videos",
+  downloadsFolder: "tests/cypress/downloads",
   e2e: {
-    setupNodeEvents(on, config) {
-      // implement node events here
-    },
+    specPattern: "tests/cypress/e2e/**/*.cy.{js,jsx,ts,tsx}",
     supportFile: false,
   },
 });

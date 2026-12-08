@@ -1,0 +1,36 @@
+fact: placeholders
+card: placeholders
+requirement: Code has no unfinished-work markers (TODO, FIXME, XXX, HACK, TBD), stubs ("not implemented",
+requirement: "implement ... here", pending steps), empty step definitions, filler text, or debugging leftovers.
+weight: 15
+pass_score: 70
+allowed: 0
+penalty: 5
+include: app/backend/app/**
+include: app/backend/config/**
+include: app/backend/db/**/*.rb
+include: app/backend/spec/**
+include: app/frontend/src/**
+include: app/frontend/public/**
+include: app/frontend/server.js
+include: app/frontend/test/**
+include: app/frontend/e2e/**
+include: src/**
+include: docs/index.html
+include: tests/bdd/**
+include: tests/cypress/**
+include: tests/*.py
+include: tests/*.cpp
+include: tests/sdd/**/*.cpp
+include: tests/sdd/**/*.hpp
+include: cypress.config.js
+pattern: unfinished_marker | 2 |  | \b(TODO|FIXME|XXX|HACK|TBD)\b
+pattern: not_implemented | 3 | icase | not (yet )?implemented|NotImplementedError
+pattern: implement_here | 2 | icase | (implement|write|add)( [a-z]+){0,3} (code )?here\b
+# A Cucumber/RSpec "pending" statement, not a variable that happens to be called pending.
+pattern: pending_step | 3 |  | ^\s*pending(\s*$|\s*\(|\s+["'#])
+pattern: empty_step | 2 |  | ^\s*(Given|When|Then|And)\(.*\)\s*\{\s*\}\s*$
+pattern: filler_text | 2 | icase | lorem ipsum|dolor sit amet|\bfoobar\b|\basdf\b
+pattern: debug_leftover | 1 |  | \b(binding\.pry|byebug|debugger;)|console\.log\(
+# The frontend server announces its URL on start; that is its intended output.
+allow: app/frontend/server.js | debug_leftover

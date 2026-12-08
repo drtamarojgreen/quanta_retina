@@ -10,7 +10,9 @@
   "scripts": {
     "build": "tsc",
     "test": "jest",
-    "cypress:run": "cypress run"
+    "cypress:run": "cypress run",
+    "test:bdd": "tests/bdd/run.sh",
+    "test:sdd": "tests/sdd/run.sh"
   },
   "repository": {
     "type": "git",

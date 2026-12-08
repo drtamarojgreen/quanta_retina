@@ -14,6 +14,8 @@ export interface Connection {
     from: string;
     to: string;
     type: string;
+    // Must the source finish before the target starts, or do they run at the same time?
+    dependency?: 'finish_to_start' | 'concurrent';
 }
 
 export interface WorkflowState {

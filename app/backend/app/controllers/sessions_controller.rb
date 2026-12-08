@@ -8,8 +8,16 @@ class SessionsController < ApplicationController
       session[:user_id] = user.id
       render json: { id: user.id, email: user.email, role: user.role, csrfToken: form_authenticity_token }
     else
-      render json: { error: "Invalid email or password" }, status: :unauthorized
+      render json: { error: I18n.t("sessions.invalid_credentials") }, status: :unauthorized
     end
+  end
+
+  # Lets a reloaded page recover the signed-in user and a CSRF token for its session.
+  # 204 means there is no signed-in session.
+  def show
+    return head(:no_content) unless current_user
+
+    render json: { id: current_user.id, email: current_user.email, role: current_user.role, csrfToken: form_authenticity_token }
   end
 
   def destroy

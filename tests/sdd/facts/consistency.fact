@@ -1,0 +1,39 @@
+fact: consistency
+card: consistency
+requirement: Lists that describe the same thing agree everywhere they appear: the component catalog (backend,
+requirement: demo palette, demo catalog mirror), connection types and dependency kinds (backend, GraphQL, frontend,
+requirement: demo), the units people may be charged in (backend, frontend), and the ISO 4217 currencies with their
+requirement: minor units (backend, frontend).
+weight: 15
+pass_score: 100
+allowed: 0
+penalty: 20
+# set: name | file | block regex (or * for the whole file) | item regex [| lower]
+set: catalog | app/backend/db/catalog.yml | * | \n([a-z_0-9]+):\n
+set: demo_catalog | src/demo_catalog.ts | export const CATALOG[\s\S]*?\n\}; | \n    ([a-z_0-9]+): \{
+set: demo_palette | docs/index.html | <aside class="palette">[\s\S]*?</aside> | data-node-type="([a-z_0-9]+)"
+set: backend_connection_types | app/backend/app/models/workflow_connection.rb | TYPES = %w\[[^\]]*\] | (?:\[| )([a-z_]+)(?= |\])
+set: frontend_connection_types | app/frontend/src/models/connection_types.js | export const CONNECTION_TYPES = \[[\s\S]*?\n\]; | value: '([a-z_]+)'
+set: demo_connection_types | docs/index.html | id="prop-edge-type"[\s\S]*?</select> | value="([a-z_]+)"
+set: backend_dependencies | app/backend/app/models/workflow_connection.rb | DEPENDENCIES = %w\[[^\]]*\] | (?:\[| )([a-z_]+)(?= |\])
+set: graphql_dependencies | app/backend/app/graphql/types/connection_dependency.rb | * | value: "([a-z_]+)"
+set: frontend_dependencies | app/frontend/src/models/connection_types.js | export const DEPENDENCIES = \[[\s\S]*?\n\]; | value: '([A-Z_]+)' | lower
+set: demo_dependencies | src/demo_features.ts | \[\['concurrent'[\s\S]*?\]\] | \['([a-z_]+)'
+set: backend_human_units | app/backend/app/models/rate_units.rb | HUMAN = %w\[[^\]]*\] | (?:\[| )([a-z_]+)(?= |\])
+set: frontend_human_units | app/frontend/src/models/catalog.js | resourceKind === 'HUMAN' \? \[[^\]]*\] | '(PER_[A-Z_]+)' | lower
+set: graphql_rate_units | app/backend/app/graphql/types/rate_unit.rb | * | value: "([a-z_]+)"
+set: frontend_rate_units | app/frontend/src/models/catalog.js | export const RATE_UNITS = \[[\s\S]*?\n\]; | value: '([A-Z_]+)' | lower
+equal: catalog, demo_catalog, demo_palette
+equal: backend_connection_types, frontend_connection_types, demo_connection_types
+equal: backend_dependencies, graphql_dependencies, frontend_dependencies, demo_dependencies
+equal: backend_human_units, frontend_human_units
+equal: graphql_rate_units, frontend_rate_units
+set: backend_currencies | app/backend/config/currencies.yml | * | \n([A-Z]{3}: \d)
+set: frontend_currencies | app/frontend/src/models/currencies.js | export const CURRENCIES = Object.freeze\(\{[\s\S]*?\n\}\); | \n  ([A-Z]{3}: \d)
+equal: backend_currencies, frontend_currencies
+set: backend_tag_colors | app/backend/app/models/tag.rb | COLORS = %w\[[^\]]*\] | (?:\[| )([a-z]+)(?= |\])
+set: frontend_tag_colors | app/frontend/src/models/tasks.js | export const TAG_COLORS = \[[\s\S]*?\n\]; | value: '([a-z]+)'
+set: backend_task_statuses | app/backend/app/models/workflow_node.rb | TASK_STATUSES = %w\[[^\]]*\] | (?:\[| )([a-z_]+)(?= |\])
+set: frontend_task_statuses | app/frontend/src/models/tasks.js | export const TASK_STATUSES = \[[\s\S]*?\n\]; | value: '([A-Z_]+)' | lower
+equal: backend_tag_colors, frontend_tag_colors
+equal: backend_task_statuses, frontend_task_statuses

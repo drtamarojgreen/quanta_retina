@@ -3,5 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "start": "node server.js" }
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"e2e/*.e2e.js\""
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
 }

@@ -1,0 +1,32 @@
+fact: duplicated_code
+card: duplicated_code
+requirement: No block of 6 or more significant lines (ignoring blank lines, comments, imports, and lone closing
+requirement: brackets) appears in more than one place in application, demo, or test code.
+weight: 25
+pass_score: 60
+min_block_lines: 6
+allowed: 0
+penalty: 3
+include: app/backend/app/**/*.rb
+include: app/backend/config/**/*.rb
+include: app/backend/db/seeds.rb
+# Migrations are excluded: they are an append-only history and must not be refactored once run,
+# so a later migration restating an earlier one's SQL is expected.
+include: app/backend/spec/**/*.rb
+include: app/frontend/src/**/*.js
+include: app/frontend/server.js
+include: app/frontend/test/**/*.js
+include: app/frontend/e2e/**/*.js
+include: src/**/*.ts
+include: tests/bdd/**/*.rb
+include: tests/bdd/**/*.cpp
+include: tests/cypress/**/*.js
+include: tests/sdd/**/*.cpp
+include: tests/sdd/**/*.hpp
+include: tests/*.py
+include: tests/*.cpp
+include: tests/unit/**/*.ts
+ignore_line: (#|//|/\*|\*).*
+ignore_line: (import|require|require_relative|from|#include)\b.*
+ignore_line: [\]\)\}\s;,]*
+ignore_line: (end|else|begin|ensure|break|continue|return|\}\s*else\s*\{)

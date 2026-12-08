@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 85" role="img" aria-label="TJG Web Services">
+  <rect width="80" height="85" rx="8" fill="#e6eefb"/>
+  <circle cx="40" cy="38" r="22" fill="none" stroke="#2359a8" stroke-width="3"/>
+  <path d="M18 38 H62 M40 16 C30 26 30 50 40 60 M40 16 C50 26 50 50 40 60" fill="none" stroke="#2359a8" stroke-width="2"/>
+  <text x="40" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#2359a8">TJG</text>
+</svg>

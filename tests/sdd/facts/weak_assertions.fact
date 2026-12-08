@@ -1,0 +1,31 @@
+fact: weak_assertions
+card: weak_assertions
+requirement: Test assertions check specific values. Weak assertions (truthiness, mere existence, "at least one",
+requirement: tautologies, and C/C++ assert(), which compiles away under NDEBUG) make up no more than a quarter of all.
+requirement: The score is the weighted share of assertions that are strong.
+weight: 25
+pass_score: 75
+include: app/backend/spec/**/*.rb
+include: tests/bdd/steps/**
+include: app/frontend/test/**/*.js
+include: app/frontend/e2e/**/*.js
+include: tests/cypress/**/*.js
+include: tests/unit/**/*.ts
+include: tests/*.py
+include: tests/*.cpp
+# Assertions, counted per occurrence.
+assertion: expect | 1 |  | \bexpect\s*[\({]
+assertion: assert | 1 |  | \bassert(\.[A-Za-z]+)?\s*\(
+assertion: should | 1 |  | \.should\(
+assertion: python | 1 |  | self\.assert[A-Za-z]+\(
+assertion: wait_for | 1 |  | waitForSelector\(
+# Weak forms, one finding per line.
+weak: tautology | 3 |  | expect\((true|1)\)|assert\.ok\(true\)|assertTrue\(True\)|assert\(true\)
+# assert.ok(predicate) checks a specific condition; assert.ok(value) only checks truthiness.
+weak: truthiness | 1 |  | \.(toBeTruthy|toBeDefined|toBeFalsy)\(\)|\bbe_truthy\b|\bbe_falsey\b|assert\.ok\(\s*[A-Za-z_$][\w$.]*\s*[,)]|self\.assertTrue\(\s*[A-Za-z_][\w.]*\s*\)
+weak: existence_only | 1 |  | \bbe_present\b|\.to\.exist\b|should\('exist'\)|not_to be_nil|assertIsNotNone\(
+weak: loose_count | 1 |  | have\.length\.at\.least|toBeGreaterThan\(0\)|assertGreater\(len\(.*\),\s*0\)
+weak: compiled_out | 2 |  | ^\s*assert\s*\(
+allow: **/*.js | compiled_out
+allow: **/*.ts | compiled_out
+allow: **/*.py | compiled_out

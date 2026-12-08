@@ -19,7 +19,14 @@ module QuantaRetina
     if Rails.env.production? && ENV["SECRET_KEY_BASE"].blank?
       raise "SECRET_KEY_BASE must be configured in production"
     end
-    config.secret_key_base = ENV.fetch("SECRET_KEY_BASE", "development-secret-key-base-change-before-deploy-" + "x" * 40)
+    # Production reads SECRET_KEY_BASE (checked above); development and test use the local
+    # secret Rails generates in tmp/, so no secret is committed.
+    # English and Spanish; the request's Accept-Language picks one (see I18nLocale).
+    # Project payloads are JSON that compresses about eightfold (943 KB to 122 KB for 1,000 elements); the frontend proxy passes it through.
+    config.middleware.use Rack::Deflater
+    config.i18n.available_locales = %i[en es]
+    config.i18n.default_locale = :en
+    config.i18n.fallbacks = [:en]
     config.hosts << "localhost"
     config.hosts << "127.0.0.1"
   end

@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  include I18nLocale::Controller
   helper_method :current_user
 
   def current_user

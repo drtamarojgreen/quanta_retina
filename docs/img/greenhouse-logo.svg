@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 85" role="img" aria-label="Greenhouse">
+  <rect width="80" height="85" rx="8" fill="#e5f5ec"/>
+  <path d="M14 46 L40 24 L66 46 V66 H14 Z" fill="none" stroke="#146c43" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M40 66 V48 M40 52 C32 50 30 44 31 40 C37 41 40 46 40 52 Z M40 56 C48 54 50 48 49 44 C43 45 40 50 40 56 Z" fill="#1baf7a" stroke="#146c43" stroke-width="1.5"/>
+  <text x="40" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#146c43">Greenhouse</text>
+</svg>

@@ -42,7 +42,15 @@ This application is designed to be compiled with g++ on a Windows system.
 
 ## Workflow Resource Management Application
 
-The dynamic workflow designer is an MVC frontend in `app/frontend/` backed by a Rails GraphQL application in `app/backend/`. The existing static demo at [docs/index.html](docs/index.html) remains independent. See [backend setup](app/backend/README.md) and [frontend details](app/frontend/README.md).
+The dynamic workflow designer is an MVC frontend in `app/frontend/` backed by a Rails GraphQL application in `app/backend/`. The existing static demo at [docs/index.html](docs/index.html) remains independent. The static demo previews the designer's features with sample data (resource kinds, standard and editable costs, people charged per hour or per project, materials, planned dates, dependencies, and a cost timeline); run the app for the real thing. The same Rails backend and frontend server also host the PrismQuanta team chat at `/chat` (REST API under `/api`), which replaced the former Python/React chat app. The designer is available in English and Spanish, and works in any ISO 4217 currency: a project can price work in several currencies and total them in its own at planning exchange rates. It ships three example projects that mix technical and logistical work:
+- a customer support center staffed by people and LLM agents;
+- a smart intersection using cameras and an LLM signal-timing advisor;
+- service hubs in three countries, costed in three currencies.
+
+Every element is also a task, with a status, priority, assignee, notes, and tags. Teams share projects: owners manage members, editors change projects, viewers read them, and everyone's open designer picks up the others' changes within seconds. A Tasks view finds work across all your projects. Projects of up to 5,000 elements import in seconds, and the canvas and timeline draw only what is in view. The backend needs `DATABASE_PASSWORD` (there is no default), and chat sign-up stays closed until `CHAT_REGISTRATION_TOKEN` is set. See:
+- [backend setup](app/backend/README.md);
+- [frontend details](app/frontend/README.md);
+- [the scaling assessment](docs/scaling-assessment.md), which covers how far projects scale and what to change next.
 
 ## Detailed Purpose
 

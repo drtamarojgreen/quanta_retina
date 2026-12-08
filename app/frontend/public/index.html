@@ -2,15 +2,58 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuantaGraph Workflow Designer</title><link rel="stylesheet" href="/styles.css">
+  <title data-i18n="app.title">QuantaGraph Project Designer</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header><h1>QuantaGraph Workflow Designer</h1><div id="session"></div></header>
-  <main>
-    <aside><h2>Components</h2><form id="workflow-form"><input name="name" value="Untitled workflow" aria-label="Workflow name"><button>Create workflow</button></form><label class="property">Saved workflows<select id="workflow-list"><option value="">Choose workflow</option></select></label><label class="property">Import demo JSON<input id="import-workflow" type="file" accept="application/json,.json"></label><div id="palette"></div></aside>
-    <section><div id="toolbar"><span id="workflow-label">Sign in to load workflows</span><div><button id="connect-nodes" disabled>Connect selected nodes</button> <button id="save-workflow" disabled>Reload</button></div></div><div id="canvas" aria-label="Workflow canvas"></div><section id="summary"></section></section>
-    <aside id="properties"><h2>Node properties</h2><p>Select a node to edit it.</p></aside>
+  <header class="app-header">
+    <h1 data-i18n="app.title">QuantaGraph Project Designer</h1>
+    <nav data-i18n-aria-label="nav.apps" aria-label="Apps"><a href="/chat" data-i18n="nav.team_chat">Team chat</a></nav>
+    <label class="language"><span class="visually-hidden" data-i18n="nav.language">Language</span><select id="language-select"></select></label>
+    <div id="session" class="session"></div>
+  </header>
+  <p id="message" class="status-line" role="status" aria-live="polite" hidden></p>
+  <main class="workspace">
+    <aside class="sidebar" data-i18n-aria-label="layout.sidebar" aria-label="Project and components">
+      <section id="project-panel" class="panel"></section>
+      <section class="panel palette-panel">
+        <h2 data-i18n="palette.heading">Components</h2>
+        <p class="hint" data-i18n="palette.hint">Standard costs are set by an administrator. Editable costs are set per project.</p>
+        <div id="palette"></div>
+      </section>
+    </aside>
+    <section class="stage" data-i18n-aria-label="layout.stage" aria-label="Project">
+      <div class="stage-toolbar">
+        <div class="tabs" role="tablist" data-i18n-aria-label="layout.views" aria-label="Views">
+          <button type="button" role="tab" data-tab="graph" aria-controls="graph-pane" data-i18n="layout.graph">Graph</button>
+          <button type="button" role="tab" data-tab="timeline" aria-controls="timeline-pane" data-i18n="layout.timeline">Timeline</button>
+          <button type="button" role="tab" data-tab="tasks" aria-controls="tasks-pane" data-i18n="layout.tasks">Tasks</button>
+        </div>
+        <strong id="project-label" class="project-label" data-i18n="project.none_open">No project open</strong>
+        <div class="zoom-controls" data-i18n-aria-label="layout.zoom" aria-label="Zoom">
+          <button type="button" id="zoom-out" class="btn ghost" data-i18n-aria-label="layout.zoom_out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-fit" class="btn ghost" data-i18n="layout.fit">Fit</button>
+          <button type="button" id="zoom-in" class="btn ghost" data-i18n-aria-label="layout.zoom_in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div id="graph-pane" role="tabpanel" class="pane"><div id="canvas" class="canvas" data-i18n-aria-label="layout.canvas" aria-label="Project graph"></div></div>
+      <div id="timeline-pane" role="tabpanel" class="pane timeline" hidden></div>
+      <div id="tasks-pane" role="tabpanel" class="pane tasks" hidden></div>
+      <footer id="summary" class="summary" aria-live="polite"></footer>
+    </section>
+    <aside id="properties" class="panel properties" data-i18n-aria-label="properties.heading" aria-label="Properties"></aside>
   </main>
-  <script type="module" src="/src/controllers/editor_controller.js"></script>
+  <dialog id="teams-dialog" class="teams-dialog" aria-labelledby="teams-dialog-title">
+    <div class="teams-body"></div>
+  </dialog>
+  <dialog id="error-dialog" class="error-dialog" aria-labelledby="error-dialog-title">
+    <form method="dialog">
+      <h2 id="error-dialog-title" data-i18n="dialog.default_title">Something went wrong</h2>
+      <p class="dialog-message"></p>
+      <ul class="dialog-details"></ul>
+      <div class="dialog-actions"><button type="submit" class="btn primary" value="close" data-i18n="dialog.close">Close</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/designer.js"></script>
 </body>
 </html>

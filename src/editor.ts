@@ -1,7 +1,11 @@
 import { WorkflowNode, Connection, WorkflowState, ViewState, Point } from './types';
 import { screenToWorld, getBrainSvgHTML, getSorrelRingSvgHTML } from './utils.js';
+import { connectionLabel, decorateNode, decoratePalette, planSections, renderTimeline, timingSection } from './demo_features.js';
 
 let loadWorkflow: (workflow: WorkflowState) => void;
+
+// Versioned: a workflow saved by an older demo (without people, timing, or sample plan) is not reused.
+const STORAGE_KEY = 'quantagraph_workflow_v2';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -20,6 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
         contextMenu = document.getElementById('context-menu') as HTMLDivElement,
         contextDelete = document.getElementById('context-delete') as HTMLLIElement,
         tooltip = document.getElementById('tooltip') as HTMLDivElement;
+
+    const titleOf = (id: string): string => document.getElementById(id)?.querySelector('h3, .text-content')?.textContent || id;
 
     // --- Descriptions Store ---
     const descriptions: { [key: string]: string } = {
@@ -69,7 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
      * RESTRICTION AR-2: This operation must NOT be called within high-frequency
      * event loops (e.g., mousemove, wheel, drag) to ensure UI performance.
      */
-    function saveToLocalStorage() {
+    // The workflow as saved and exported: every node on the canvas plus the connections.
+    function serializeWorkflow(): WorkflowState {
         const nodes: WorkflowNode[] = Array.from(document.querySelectorAll('.workflow-node')).map(n => {
             const htmlNode = n as HTMLElement;
             const img = htmlNode.querySelector('img');
@@ -85,8 +92,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 src: img ? img.getAttribute('src') || undefined : undefined
             };
         });
-        const workflow: WorkflowState = { nodes, connections };
-        localStorage.setItem('quantagraph_workflow', JSON.stringify(workflow));
+        return { nodes, connections };
+    }
+
+    function saveToLocalStorage() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeWorkflow()));
     }
 
     // --- SVG Setup ---
@@ -440,6 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
         newNode.addEventListener('mouseleave', hideTooltip as any);
         newNode.addEventListener('mousemove', moveTooltip as any);
         newNode.dataset.nodeType = type;
+        decorateNode(newNode);
 
         world.appendChild(newNode);
     }
@@ -510,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     descContainer.appendChild(descText);
                     propertiesContent.appendChild(descContainer);
                 }
+                propertiesContent.appendChild(planSections(selectedElement.id, nodeType));
             } else if (selectedElement instanceof SVGPathElement) {
                 const conn = connections.find(c => c.id === (selectedElement as SVGPathElement).id);
                 if (conn) {
@@ -529,6 +541,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     });
                     propertiesContent.appendChild(template);
+                    propertiesContent.appendChild(timingSection(conn, titleOf, () => {
+                        const startPort = document.getElementById(conn.from)?.querySelector('.output') as HTMLElement | null;
+                        const endPort = document.getElementById(conn.to)?.querySelector('.input') as HTMLElement | null;
+                        if (startPort && endPort && selectedElement instanceof SVGPathElement) updateConnectionPath(selectedElement, startPort, endPort, conn.type);
+                        saveToLocalStorage();
+                    }));
                 }
             }
         } else {
@@ -557,12 +575,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const textPath = document.createElementNS(svgNS, 'textPath') as SVGTextPathElement;
             textPath.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `#${path.id}`);
             textPath.setAttribute('startOffset', '50%');
-            textPath.textContent = type.replace('_', ' ');
+            textPath.textContent = connectionLabel(type, connections.find(c => c.id === path.id), titleOf);
             text.appendChild(textPath);
             svgLayer.appendChild(text);
         } else {
             const textPath = text.querySelector('textPath');
-            if (textPath instanceof SVGTextPathElement) textPath.textContent = type.replace('_', ' ');
+            if (textPath instanceof SVGTextPathElement) textPath.textContent = connectionLabel(type, connections.find(c => c.id === path.id), titleOf);
         }
     }
     function updateConnectionsForNode(nodeId: string) {
@@ -601,6 +619,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Load connections
         if (workflow.connections) {
             workflow.connections.forEach(connData => {
+                // Files exported from the app spell dependencies in upper case.
+                if (connData.dependency) connData.dependency = connData.dependency.toLowerCase() as Connection['dependency'];
                 const { id, from, to, type } = connData;
                 const fromNode = document.getElementById(from);
                 const toNode = document.getElementById(to);
@@ -625,23 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
     (window as any).loadWorkflow = loadWorkflow;
 
     function exportWorkflow() {
-        const nodes: WorkflowNode[] = Array.from(document.querySelectorAll('.workflow-node')).map(n => {
-            const htmlNode = n as HTMLElement;
-            const img = htmlNode.querySelector('img');
-            const titleEl = htmlNode.querySelector('h3') || htmlNode.querySelector('.text-content');
-            return {
-                id: htmlNode.id,
-                type: htmlNode.dataset.nodeType || '',
-                left: htmlNode.style.left,
-                top: htmlNode.style.top,
-                width: htmlNode.style.width,
-                height: htmlNode.style.height,
-                title: titleEl ? titleEl.textContent || '' : '',
-                src: img ? img.getAttribute('src') || undefined : undefined
-            };
-        });
-        const workflow = { nodes, connections };
-        const dataStr = JSON.stringify(workflow, null, 2);
+        const dataStr = JSON.stringify(serializeWorkflow(), null, 2);
         const dataBlob = new Blob([dataStr], {type: "application/json"});
         const url = URL.createObjectURL(dataBlob);
         const a = document.createElement('a');
@@ -699,7 +703,8 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'node-allm', type: 'quanta_porto', left: '625px', top: '200px', width: '140px', height: '50px', title: 'AgenticLLMs' },
             { id: 'node-verification', type: 'quanta_porto', left: '770px', top: '200px', width: '130px', height: '50px', title: 'Verification' },
             { id: 'node-contentgen', type: 'quanta_porto', left: '1030px', top: '200px', width: '110px', height: '50px', title: 'Content Gen' },
-            { id: 'node-humanreview', type: 'quanta_porto', left: '930px', top: '200px', width: '80px', height: '50px', title: 'Human Review' },
+            { id: 'node-humanreview', type: 'human_reviewer', left: '930px', top: '200px', width: '80px', height: '50px', title: 'Human Review' },
+            { id: 'node-clinical', type: 'clinical_advisor', left: '915px', top: '262px', width: '110px', height: '34px', title: 'Clinical Advisor' },
 
             // Layer 2 Nodes (Knowledge)
             { id: 'node-reactome', type: 'reactome_layer', left: '50px', top: '325px', width: '120px', height: '50px', title: 'Reactome Layer' },
@@ -719,13 +724,13 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'node-blender', type: 'blender_pipeline', left: '1030px', top: '525px', width: '110px', height: '50px', title: 'Blender Pipeline' },
 
             // Logos & Platform label
-            { id: 'logo-greenhouse', type: 'logo', left: '980px', top: '810px', width: '80px', height: '85px', src: 'https://img.freepik.com/free-vector/greenhouse-logo-template-design_47987-14421.jpg', title: 'Greenhouse' },
-            { id: 'logo-tjg', type: 'logo', left: '1080px', top: '810px', width: '80px', height: '85px', src: 'https://img.freepik.com/free-photo/abstract-blue-background-with-lines_23-2148285514.jpg', title: 'TJG Web Services' },
+            { id: 'logo-greenhouse', type: 'logo', left: '980px', top: '810px', width: '80px', height: '85px', src: 'img/greenhouse-logo.svg', title: 'Greenhouse' },
+            { id: 'logo-tjg', type: 'logo', left: '1080px', top: '810px', width: '80px', height: '85px', src: 'img/tjg-logo.svg', title: 'TJG Web Services' },
             { id: 'label-platform', type: 'text_box', left: '470px', top: '910px', title: 'Mental Health Development Platform' }
         ],
         connections: [
             // Knowledge Flows (Purple)
-            { id: 'conn-glia-tissu', from: 'node-glia', to: 'node-tissu', type: 'purple_dashed' },
+            { id: 'conn-glia-tissu', from: 'node-glia', to: 'node-tissu', type: 'purple_dashed', dependency: 'finish_to_start' },
             { id: 'conn-memora-lllm', from: 'node-memora', to: 'node-lllm', type: 'purple_dashed' },
             { id: 'conn-rdf-allm', from: 'node-rdf', to: 'node-allm', type: 'purple_dashed' },
             { id: 'conn-sparql-lllm', from: 'node-sparql', to: 'node-lllm', type: 'purple_dashed' },
@@ -735,7 +740,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Data Flows (Blue)
             { id: 'conn-porto-lllm', from: 'node-porto', to: 'node-lllm', type: 'blue_flow' },
             { id: 'conn-lllm-allm', from: 'node-lllm', to: 'node-allm', type: 'blue_flow' },
-            { id: 'conn-ml-tf', from: 'node-mlpipeline', to: 'node-tfanalytics', type: 'blue_flow' },
+            { id: 'conn-ml-tf', from: 'node-mlpipeline', to: 'node-tfanalytics', type: 'blue_flow', dependency: 'finish_to_start' },
             { id: 'conn-reactome-rdf', from: 'node-reactome', to: 'node-rdf', type: 'blue_flow' },
             { id: 'conn-pathway-custom3d', from: 'node-pathwayviewer', to: 'node-custom3d', type: 'blue_flow' },
 
@@ -744,15 +749,32 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'conn-verify-allm', from: 'node-verification', to: 'node-allm', type: 'green_flow' },
 
             // Human Reviews (Orange)
-            { id: 'conn-content-review', from: 'node-contentgen', to: 'node-humanreview', type: 'orange_flow' },
-            { id: 'conn-review-verify', from: 'node-humanreview', to: 'node-verification', type: 'orange_flow' },
+            { id: 'conn-content-review', from: 'node-contentgen', to: 'node-humanreview', type: 'orange_flow', dependency: 'finish_to_start' },
+            // Deliberately conflicting sample: verification is planned to start before review ends.
+            { id: 'conn-review-verify', from: 'node-humanreview', to: 'node-verification', type: 'orange_flow', dependency: 'finish_to_start' },
+            { id: 'conn-node-clinical-node-humanreview', from: 'node-clinical', to: 'node-humanreview', type: 'review' },
 
             // Constraint Gates (Red)
             { id: 'conn-blender-custom3d', from: 'node-blender', to: 'node-custom3d', type: 'red_flow' }
         ]
     };
 
-    const saved = localStorage.getItem('quantagraph_workflow');
+    // ---- Features of the project designer in app/, shown with sample data ----
+    decoratePalette();
+    const timelinePanel = document.getElementById('timeline-panel') as HTMLElement;
+    const timelineBtn = document.getElementById('timeline-btn') as HTMLButtonElement;
+    timelineBtn.addEventListener('click', () => {
+        const showing = timelinePanel.classList.toggle('hidden') === false;
+        canvas.classList.toggle('hidden', showing);
+        timelineBtn.textContent = showing ? 'Graph' : 'Timeline';
+        timelineBtn.setAttribute('aria-pressed', String(showing));
+        if (showing) {
+            const elements = Array.from(document.querySelectorAll<HTMLElement>('.workflow-node')).map(n => ({ id: n.id, type: n.dataset.nodeType || '', title: titleOf(n.id) }));
+            renderTimeline(timelinePanel, elements, connections);
+        }
+    });
+
+    const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
         try {
             const parsed = JSON.parse(saved);

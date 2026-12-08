@@ -1,0 +1,310 @@
+{
+  "project": {
+    "name": "Customer support center with LLM agents",
+    "currency": "USD",
+    "plannedStartOn": "2027-03-01",
+    "plannedEndOn": "2027-08-31",
+    "description": "Set up an office where a customer service team works alongside LLM agents that triage requests, assist agents, and transcribe calls. Illustrative sample costs."
+  },
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text_box",
+      "title": "Customer support center: people and LLM agents working together",
+      "left": "40px",
+      "top": "10px"
+    },
+    {
+      "id": "pm",
+      "type": "project_manager",
+      "title": "Program manager",
+      "left": "40px",
+      "top": "80px",
+      "plannedStartOn": "2027-03-01",
+      "plannedEndOn": "2027-08-31",
+      "customRate": {
+        "amount": "18000",
+        "unit": "PER_PROJECT",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "procurement",
+      "type": "procurement_officer",
+      "title": "Procurement",
+      "left": "260px",
+      "top": "80px",
+      "plannedStartOn": "2027-03-01",
+      "plannedEndOn": "2027-04-16",
+      "customRate": {
+        "amount": "55",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "576000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "fitout",
+      "type": "facilities_manager",
+      "title": "Office fit-out",
+      "left": "480px",
+      "top": "80px",
+      "plannedStartOn": "2027-03-15",
+      "plannedEndOn": "2027-05-14",
+      "customRate": {
+        "amount": "60",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "864000",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "Office lease",
+          "description": "Six months, 250 m² open-plan floor",
+          "unitCost": "6500",
+          "currency": "USD",
+          "quantity": "6"
+        },
+        {
+          "title": "Desks and chairs",
+          "description": "Sit-stand desk with ergonomic chair",
+          "unitCost": "650",
+          "currency": "USD",
+          "quantity": "20"
+        },
+        {
+          "title": "Noise-cancelling headsets",
+          "description": "USB headsets for phone work",
+          "unitCost": "180",
+          "currency": "USD",
+          "quantity": "20"
+        },
+        {
+          "title": "Workstations",
+          "description": "Laptop, dock, and two monitors",
+          "unitCost": "1100",
+          "currency": "USD",
+          "quantity": "20"
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "type": "it_technician",
+      "title": "IT and telephony setup",
+      "left": "700px",
+      "top": "80px",
+      "plannedStartOn": "2027-04-19",
+      "plannedEndOn": "2027-05-21",
+      "customRate": {
+        "amount": "70",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "720000",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "Network switch and Wi-Fi",
+          "description": "Core switch, access points, firewall",
+          "unitCost": "4800",
+          "currency": "USD",
+          "quantity": "1"
+        },
+        {
+          "title": "VoIP seat licences",
+          "description": "Six months per seat",
+          "unitCost": "120",
+          "currency": "USD",
+          "quantity": "20"
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "type": "trainer",
+      "title": "Agent training",
+      "left": "920px",
+      "top": "80px",
+      "plannedStartOn": "2027-05-24",
+      "plannedEndOn": "2027-06-11",
+      "customRate": {
+        "amount": "9000",
+        "unit": "PER_PROJECT",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "agents",
+      "type": "customer_service_agent",
+      "title": "Customer service team (12 agents)",
+      "left": "920px",
+      "top": "260px",
+      "plannedStartOn": "2027-06-14",
+      "plannedEndOn": "2027-08-31",
+      "customRate": {
+        "amount": "28",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "17280000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "qa",
+      "type": "human_reviewer",
+      "title": "Quality assurance",
+      "left": "1140px",
+      "top": "260px",
+      "plannedStartOn": "2027-06-14",
+      "plannedEndOn": "2027-08-31",
+      "customRate": {
+        "amount": "45",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "1440000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "triage",
+      "type": "llm_agent",
+      "title": "LLM triage and self-service agent",
+      "left": "700px",
+      "top": "440px",
+      "plannedStartOn": "2027-06-14",
+      "plannedEndOn": "2027-08-31",
+      "customRate": {
+        "amount": "4e-06",
+        "unit": "PER_TOKEN",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "600000000",
+      "estimatedQuantityUnit": "tokens"
+    },
+    {
+      "id": "copilot",
+      "type": "llm_agent",
+      "title": "Agent-assist copilot",
+      "left": "920px",
+      "top": "440px",
+      "plannedStartOn": "2027-06-14",
+      "plannedEndOn": "2027-08-31",
+      "customRate": {
+        "amount": "4e-06",
+        "unit": "PER_TOKEN",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "300000000",
+      "estimatedQuantityUnit": "tokens"
+    },
+    {
+      "id": "speech",
+      "type": "speech_service",
+      "title": "Call transcription",
+      "left": "480px",
+      "top": "440px",
+      "plannedStartOn": "2027-06-14",
+      "plannedEndOn": "2027-08-31",
+      "customRate": {
+        "amount": "0.9",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "10800000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "guardrails",
+      "type": "quanta_ethos",
+      "title": "Policy and safety checks",
+      "left": "700px",
+      "top": "620px",
+      "plannedStartOn": "2027-06-14",
+      "plannedEndOn": "2027-08-31"
+    },
+    {
+      "id": "monitoring",
+      "type": "quanta_pulsa",
+      "title": "Reliability monitoring",
+      "left": "920px",
+      "top": "620px",
+      "plannedStartOn": "2027-06-14",
+      "plannedEndOn": "2027-08-31"
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-procurement-it",
+      "from": "procurement",
+      "to": "it",
+      "type": "resource_sharing",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-fitout-it",
+      "from": "fitout",
+      "to": "it",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-it-training",
+      "from": "it",
+      "to": "training",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-training-agents",
+      "from": "training",
+      "to": "agents",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-speech-triage",
+      "from": "speech",
+      "to": "triage",
+      "type": "blue_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-triage-agents",
+      "from": "triage",
+      "to": "agents",
+      "type": "orange_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-copilot-agents",
+      "from": "copilot",
+      "to": "agents",
+      "type": "blue_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-agents-qa",
+      "from": "agents",
+      "to": "qa",
+      "type": "review",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-guardrails-triage",
+      "from": "guardrails",
+      "to": "triage",
+      "type": "red_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-monitoring-triage",
+      "from": "monitoring",
+      "to": "triage",
+      "type": "green_flow",
+      "dependency": "CONCURRENT"
+    }
+  ]
+}

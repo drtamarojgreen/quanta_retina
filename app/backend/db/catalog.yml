@@ -1,0 +1,422 @@
+# Component catalog for the project designer. db:seed upserts these by key.
+#
+# resource_kind: agentic | human | annotation (annotations are never priced)
+# Quanta components use administrator-published standard costs; others have editable costs.
+# No prices live here: administrators publish standard rates and project owners set editable ones.
+# translations.<locale> gives a localized label and description; missing ones fall back to English.
+
+quanta_porto:
+  label: "Quanta Porto"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A framework for developing and interacting with local LLMs. It features a sandboxed cognitive environment and a custom command language called PQL (QuantaPorto Language) to issue structured tasks to the model. It emphasizes offline autonomy, rule-based guidance with philosophical consequences, and includes a comprehensive ethics and bias detection system."
+  translations:
+    es:
+      label: "Quanta Porto"
+quanta_synapse:
+  label: "Quanta Synapse"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "The central communication bus for the Quanta ecosystem. It acts as a C++ and Python connector tool, providing a unified interface for asynchronous, message-based communication and data exchange between all the different `quanta_*` modules. It enforces a standardized XML data format and integrates with `quanta_ethos` for policy validation."
+  translations:
+    es:
+      label: "Quanta Synapse"
+quanta_glia:
+  label: "Quanta Glia"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A subsystem designed to autonomously manage knowledge repositories. It simulates the behavior of biological glial cells by intelligently spawning new repositories to fill knowledge gaps and pruning old or redundant ones to maintain system health. It is the primary entry point for setting up and testing the entire PrismQuanta ecosystem."
+  translations:
+    es:
+      label: "Quanta Glia"
+quanta_tissu:
+  label: "Quanta Tissu"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A minimal, transformer-based language model inference engine built in Python with NumPy. It serves as an educational tool and the foundation for an agentic coding assistant. It includes `TissLang`, a declarative language for orchestrating agent workflows, and `TissDB`, a high-performance NoSQL database written in C++."
+  translations:
+    es:
+      label: "Quanta Tissu"
+quanta_alarma:
+  label: "Quanta Alarma"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A proactive monitoring and advisory system for LLM agent outputs. It acts as a real-time alert system for anomalous or risky activities by using anomaly detection and risk scoring to provide a critical layer of oversight for autonomous AI systems."
+  translations:
+    es:
+      label: "Quanta Alarma"
+quanta_cerebra:
+  label: "Quanta Cerebra"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A high-performance C++17 application that simulates and visualizes brain activity by generating real-time, ASCII-based video animations from JSON input. It is built with zero external dependencies and serves as a foundation for experimenting with advanced graphics modeling on limited resources."
+  translations:
+    es:
+      label: "Quanta Cerebra"
+quanta_cogno:
+  label: "Quanta Cogno"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A C++ application that provides a simulated API for exploring the relationship between genomics and mental health. Built with no external dependencies, it offers endpoints for querying gene data, analyzing pathways, and assessing drug-gene interactions, and includes a from-scratch BDD testing framework."
+  translations:
+    es:
+      label: "Quanta Cogno"
+quanta_dorsa:
+  label: "Quanta Dorsa"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "An end-to-end pipeline for neuroscientific modeling. It integrates a high-performance C++ simulation core, Python-based dynamic plotting with `matplotlib`, R-powered statistical analysis with `ggplot2`, and video composition via `FFmpeg` to simulate, visualize, and analyze brain regions and synaptic plasticity."
+  translations:
+    es:
+      label: "Quanta Dorsa"
+quanta_ethos:
+  label: "Quanta Ethos"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "This repository contains the guiding philosophy and ethical framework for the entire `PrismQuanta` ecosystem. It outlines the project's vision for a local-first, modular, and ethically-governed AI, and details the roles of the various `quanta_*` modules. It serves as the non-bypassable conscience for all system actions."
+  translations:
+    es:
+      label: "Quanta Ethos"
+quanta_lista:
+  label: "Quanta Lista"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "An intelligent coordination and management layer for multi-agent LLM systems. It acts as a central nervous system, providing dynamic task scheduling, prioritization, and multi-agent coordination to prevent redundant work and optimize collective workflows. The architecture is distributed across multiple repositories."
+  translations:
+    es:
+      label: "Quanta Lista"
+quanta_memora:
+  label: "Quanta Memora"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A powerful C++ project template generator that creates well-structured, modern C++17 projects. It supports multiple configurations including console applications, libraries, and GUI applications, and integrates build systems like CMake and Makefiles, along with unit testing frameworks."
+  translations:
+    es:
+      label: "Quanta Memora"
+quanta_occipita:
+  label: "Quanta Occipita"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A developer tool written in PowerShell designed to bootstrap new QuantaSoft modules. It accelerates development by generating standardized boilerplate code, YAML configuration files, documentation, Git repositories, issue templates, and unit test skeletons to ensure consistency across the project."
+  translations:
+    es:
+      label: "Quanta Occipita"
+quanta_pulsa:
+  label: "Quanta Pulsa"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A sophisticated monitoring and advisory tool to ensure the reliability and ethical performance of LLM agents. It continuously measures response coherence, latency, and internal consistency to detect and flag potential hallucinations or \"fibbing\" in real-time, providing an essential layer of oversight."
+  translations:
+    es:
+      label: "Quanta Pulsa"
+quanta_quilida:
+  label: "Quanta Quilida"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A monitoring and advisory application that performs rigorous quality control on LLM-generated content. It ensures factual accuracy, reduces bias, and verifies alignment by cross-referencing outputs with trusted data sources, providing essential oversight for multi-agent systems."
+  translations:
+    es:
+      label: "Quanta Quilida"
+quanta_retina:
+  label: "Quanta Retina"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A C++ console application for Windows that demonstrates the rendering of a 3D undirected network graph in an ASCII terminal. It simulates depth by varying node sizes and uses occlusion to create a simple but effective visual representation of graph structures."
+  translations:
+    es:
+      label: "Quanta Retina"
+quanta_sensa:
+  label: "Quanta Sensa"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "An autonomous workflow AI agent framework for resilient, self-aware operation in constrained Linux environments. It uses a C++ parent controller to schedule and monitor a Python agent that executes single, discrete actions and learns exclusively from local resources like man pages, emphasizing security and stability."
+  translations:
+    es:
+      label: "Quanta Sensa"
+quanta_serene:
+  label: "Quanta Serene"
+  palette_group: "Quanta"
+  resource_kind: agentic
+  description: "A C++ application for managing conflicting tasks between AI agents. It provides a framework for prioritizing tasks, resolving scheduling conflicts by checking dependencies, and managing agent status (`IDLE`, `BUSY`) to ensure smooth and efficient multi-agent operations."
+  translations:
+    es:
+      label: "Quanta Serene"
+reactome_layer:
+  label: "Reactome Layer"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "An integration layer with the Reactome pathway database. It maps biological pathways, reaction networks, and genetic associations to aid in neuroscientific and psychiatric research workflows."
+  translations:
+    es:
+      label: "Capa Reactome"
+rdf_knowledge_graph:
+  label: "RDF Knowledge Graph"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "A semantic knowledge graph storing system metadata, research findings, and agent evidence as RDF triples. It enables rich semantic relations and cross-domain queries."
+  translations:
+    es:
+      label: "Grafo de conocimiento RDF"
+sparql_engine:
+  label: "SPARQL Engine"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "A query engine optimized for executing SPARQL queries against the system's RDF Knowledge Graph. It provides semantic search, pattern matching, and inference capabilities."
+  translations:
+    es:
+      label: "Motor SPARQL"
+ml_pipeline:
+  label: "ML Pipeline"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "An orchestration pipeline for training and running machine learning models in the Greenhouse ecosystem. It processes clinical, behavioral, and biological data streams."
+  translations:
+    es:
+      label: "Canal de ML"
+tf_analytics:
+  label: "TF Analytics"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "A high-performance analytics engine built on TensorFlow for statistical modeling, neural network inference, and deep learning analytics of biomedical data."
+  translations:
+    es:
+      label: "Analítica TF"
+blender_pipeline:
+  label: "Blender Pipeline"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "An automated pipeline for importing, processing, and generating 3D brain models and pathway visualizations using Blender API scripts and custom assets."
+  translations:
+    es:
+      label: "Canal de Blender"
+pathway_viewer:
+  label: "Pathway Viewer"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "An interactive visualizer for biochemical and neural pathways. It maps genes, proteins, and metabolites to functional networks in a user-friendly diagram."
+  translations:
+    es:
+      label: "Visor de rutas"
+custom_3d_engine:
+  label: "Custom 3D Engine"
+  palette_group: "Greenhouse"
+  resource_kind: agentic
+  description: "A custom 3D graphics engine for rendering real-time, interactive brain connectome networks, pathway structures, and neuron models in the browser."
+  translations:
+    es:
+      label: "Motor 3D a medida"
+human_reviewer:
+  label: "Human Reviewer"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Reviews and approves agent output before it is published or acted on."
+  translations:
+    es:
+      label: "Revisor humano"
+      description: "Revisa y aprueba el trabajo de los agentes antes de publicarlo o actuar sobre él."
+software_developer:
+  label: "Software Developer"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Builds, integrates, and maintains project software and agent tooling."
+  translations:
+    es:
+      label: "Desarrollador de software"
+      description: "Construye, integra y mantiene el software del proyecto y las herramientas de los agentes."
+researcher:
+  label: "Researcher"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Designs studies, curates knowledge sources, and interprets results."
+  translations:
+    es:
+      label: "Investigador"
+      description: "Diseña estudios, selecciona fuentes de conocimiento e interpreta resultados."
+clinical_advisor:
+  label: "Clinical Advisor"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Provides clinical oversight for mental health research tools and content."
+  translations:
+    es:
+      label: "Asesor clínico"
+      description: "Supervisa desde el punto de vista clínico las herramientas y los contenidos de investigación en salud mental."
+designer:
+  label: "Designer"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Designs user experiences, visual assets, and research visualizations."
+  translations:
+    es:
+      label: "Diseñador"
+      description: "Diseña la experiencia de usuario, los recursos visuales y las visualizaciones de la investigación."
+project_manager:
+  label: "Project Manager"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Plans the schedule, coordinates people and agents, and tracks cost."
+  translations:
+    es:
+      label: "Gestor de proyecto"
+      description: "Planifica el calendario, coordina a personas y agentes y controla el coste."
+llm_agent:
+  label: "LLM Agent"
+  palette_group: "AI services"
+  resource_kind: agentic
+  default_rate_unit: per_token
+  description: "A general-purpose large language model agent that answers, drafts, and decides within guardrails, handing off to people when it should."
+  translations:
+    es:
+      label: "Agente LLM"
+      description: "Un agente de modelo de lenguaje de uso general que responde, redacta y decide dentro de unos límites, y deriva a personas cuando corresponde."
+vision_model:
+  label: "Vision Model"
+  palette_group: "AI services"
+  resource_kind: agentic
+  default_rate_unit: per_hour
+  description: "A computer-vision model that detects, counts, and classifies objects in camera images or video streams."
+  translations:
+    es:
+      label: "Modelo de visión"
+      description: "Un modelo de visión artificial que detecta, cuenta y clasifica objetos en imágenes o vídeo de cámaras."
+speech_service:
+  label: "Speech Service"
+  palette_group: "AI services"
+  resource_kind: agentic
+  default_rate_unit: per_hour
+  description: "Speech-to-text and text-to-speech for phone and voice channels."
+  translations:
+    es:
+      label: "Servicio de voz"
+      description: "Conversión de voz a texto y de texto a voz para canales telefónicos y de voz."
+customer_service_agent:
+  label: "Customer Service Agent"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Answers customers by phone, chat, and email, and handles the cases LLM agents escalate."
+  translations:
+    es:
+      label: "Agente de atención al cliente"
+      description: "Atiende a los clientes por teléfono, chat y correo, y resuelve los casos que le derivan los agentes LLM."
+trainer:
+  label: "Trainer"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Prepares training material and coaches staff on new tools and procedures."
+  translations:
+    es:
+      label: "Formador"
+      description: "Prepara el material de formación y acompaña al personal con nuevas herramientas y procedimientos."
+facilities_manager:
+  label: "Facilities Manager"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Arranges space, furniture, utilities, and building services."
+  translations:
+    es:
+      label: "Responsable de instalaciones"
+      description: "Gestiona el espacio, el mobiliario, los suministros y los servicios del edificio."
+it_technician:
+  label: "IT Technician"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Installs and supports workstations, networks, phones, and devices."
+  translations:
+    es:
+      label: "Técnico informático"
+      description: "Instala y da soporte a puestos de trabajo, redes, teléfonos y dispositivos."
+traffic_engineer:
+  label: "Traffic Engineer"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Designs signal timing and intersection layouts and validates traffic data."
+  translations:
+    es:
+      label: "Ingeniero de tráfico"
+      description: "Diseña la programación de semáforos y la geometría de las intersecciones, y valida los datos de tráfico."
+civil_contractor:
+  label: "Civil Contractor"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Carries out site works: excavation, foundations, poles, and road surfaces."
+  translations:
+    es:
+      label: "Contratista de obra civil"
+      description: "Ejecuta las obras: excavación, cimentaciones, postes y firmes."
+electrician:
+  label: "Electrician"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Wires and connects power and signal equipment to code."
+  translations:
+    es:
+      label: "Electricista"
+      description: "Cablea y conecta los equipos de energía y de señalización según la normativa."
+procurement_officer:
+  label: "Procurement Officer"
+  palette_group: "Human resources"
+  resource_kind: human
+  default_rate_unit: per_hour
+  description: "Runs purchasing: quotes, tenders, contracts, and deliveries."
+  translations:
+    es:
+      label: "Responsable de compras"
+      description: "Gestiona las compras: presupuestos, licitaciones, contratos y entregas."
+text_box:
+  label: "Text Box"
+  palette_group: "Generic"
+  resource_kind: annotation
+  description: "A text label for annotating the canvas."
+  translations:
+    es:
+      label: "Cuadro de texto"
+      description: "Una etiqueta de texto para anotar el lienzo."
+logo:
+  label: "Logo"
+  palette_group: "Generic"
+  resource_kind: annotation
+  description: "An image such as a logo."
+  translations:
+    es:
+      label: "Logotipo"
+      description: "Una imagen, como un logotipo."
+background:
+  label: "Background"
+  palette_group: "Generic"
+  resource_kind: annotation
+  description: "A background image placed behind other elements."
+  translations:
+    es:
+      label: "Fondo"
+      description: "Una imagen de fondo colocada detrás de los demás elementos."
+brain_connectome:
+  label: "Brain Connectome"
+  palette_group: "Generic"
+  resource_kind: annotation
+  description: "A decorative brain connectome visualization."
+  translations:
+    es:
+      label: "Conectoma cerebral"
+      description: "Una visualización decorativa de un conectoma cerebral."
+sorrel_ring:
+  label: "SORREL/SDD Ring"
+  palette_group: "Generic"
+  resource_kind: annotation
+  description: "A decorative diagram of the Sorrel Driven Development cycle."
+  translations:
+    es:
+      label: "Anillo SORREL/SDD"
+      description: "Un diagrama decorativo del ciclo Sorrel Driven Development."

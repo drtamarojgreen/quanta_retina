@@ -27,11 +27,11 @@ class TestWorkflowInteractions(unittest.TestCase):
 
     def test_node_presence(self):
         nodes = self.page.query_selector_all(".workflow-node")
-        self.assertGreater(len(nodes), 0)
+        self.assertEqual(len(nodes), 30)
 
     def test_connection_presence(self):
         connections = self.page.query_selector_all("#svg-layer path[id^='conn-']")
-        self.assertGreater(len(connections), 0)
+        self.assertEqual(len(connections), 17)
 
     def test_node_dragging(self):
         node = self.page.locator("#node-porto")
@@ -67,12 +67,12 @@ class TestWorkflowInteractions(unittest.TestCase):
         # Check if new connection exists
         conn = self.page.locator("path[id='conn-node-porto-node-allm']")
         # Increase timeout or check count
-        self.assertGreater(len(self.page.query_selector_all("path[id='conn-node-porto-node-allm']")), 0)
+        self.assertEqual(len(self.page.query_selector_all("path[id='conn-node-porto-node-allm']")), 1)
 
     def test_load_workflow_clears_svg(self):
         # Initial connections
         initial_conns = len(self.page.query_selector_all("#svg-layer path[id^='conn-']"))
-        self.assertGreater(initial_conns, 0)
+        self.assertEqual(initial_conns, 17)
 
         # Load empty workflow via script injection (simulating import)
         # We need to wait for the script to be fully loaded since it's a module

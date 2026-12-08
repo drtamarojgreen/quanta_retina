@@ -10,7 +10,7 @@ class GraphqlController < ApplicationController
     render json: result
   rescue StandardError => error
     Rails.logger.error("GraphQL request failed: #{error.class}: #{error.message}")
-    render json: { errors: [{ message: "Invalid GraphQL request", extensions: { code: "BAD_REQUEST" } }] }, status: :bad_request
+    render json: { errors: [{ message: I18n.t("graphql.invalid_request"), extensions: { code: "BAD_REQUEST" } }] }, status: :bad_request
   end
 
   private

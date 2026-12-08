@@ -1,0 +1,2 @@
+# Feature files and step definitions live in tests/bdd/ at the repository root.
+default: --publish-quiet --format progress --require ../../tests/bdd/support --require ../../tests/bdd/steps/designer ../../tests/bdd/features/designer

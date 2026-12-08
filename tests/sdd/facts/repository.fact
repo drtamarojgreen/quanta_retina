@@ -1,0 +1,23 @@
+# The repository as a whole: what is scored, how cards are weighted, and the bar to pass.
+fact: repository
+card: repository
+requirement: The repository's source code scores at least 75 out of 100, the weighted mean of every card's score.
+requirement: Internationalization (i18n.fact) counts toward the score like every other card.
+requirement: Generated, vendored, lock, and data files are not scored: they are not written by hand.
+minimum_score: 75
+grade: A | 90
+grade: B | 80
+grade: C | 70
+grade: D | 60
+exclude: **/node_modules/**
+exclude: **/vendor/**
+exclude: **/package-lock.json
+exclude: app/backend/Gemfile.lock
+exclude: app/backend/db/structure.sql
+# docs/js is compiled from src/ by tsc; the TypeScript is what is scored.
+exclude: docs/js/**
+exclude: app/frontend/e2e/fixtures/**
+# The SDD tool's own facts and self-test fixtures deliberately contain what the cards look for.
+exclude: tests/sdd/facts/**
+exclude: tests/sdd/selftest/**
+exclude: tests/sdd/evidence/**

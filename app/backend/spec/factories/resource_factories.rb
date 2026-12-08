@@ -30,3 +30,12 @@ FactoryBot.define do
     effective_at { Time.current }
   end
 end
+
+FactoryBot.define do
+  factory :workflow_connection do
+    association :workflow
+    from_node { association :workflow_node, workflow: workflow }
+    to_node { association :workflow_node, workflow: workflow }
+    connection_type { "data_flow" }
+  end
+end

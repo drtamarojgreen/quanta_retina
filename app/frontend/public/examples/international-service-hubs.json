@@ -1,0 +1,324 @@
+{
+  "project": {
+    "name": "Multilingual service hubs in three countries",
+    "currency": "USD",
+    "plannedStartOn": "2027-05-03",
+    "plannedEndOn": "2027-10-29",
+    "description": "A company opens customer service hubs in Madrid, Tokyo, and Mexico City, with a shared translation LLM. Local costs are in euros, yen, and pesos; the budget is in US dollars at planning exchange rates. Illustrative sample costs and rates.",
+    "exchangeRates": [
+      {
+        "currency": "EUR",
+        "rate": "1.08"
+      },
+      {
+        "currency": "JPY",
+        "rate": "0.0067"
+      },
+      {
+        "currency": "MXN",
+        "rate": "0.058"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text_box",
+      "title": "Multilingual service hubs: Madrid, Tokyo, and Mexico City, budgeted in USD",
+      "left": "40px",
+      "top": "10px"
+    },
+    {
+      "id": "pm",
+      "type": "project_manager",
+      "title": "Programme manager",
+      "left": "40px",
+      "top": "80px",
+      "plannedStartOn": "2027-05-03",
+      "plannedEndOn": "2027-10-29",
+      "customRate": {
+        "amount": "30000",
+        "unit": "PER_PROJECT",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "fitout_madrid",
+      "type": "facilities_manager",
+      "title": "Madrid office fit-out",
+      "left": "300px",
+      "top": "80px",
+      "plannedStartOn": "2027-05-03",
+      "plannedEndOn": "2027-06-25",
+      "customRate": {
+        "amount": "52",
+        "unit": "PER_HOUR",
+        "currency": "EUR"
+      },
+      "estimatedQuantity": "1440000",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "Workstations (Madrid)",
+          "description": "Desk, chair, and headset per seat",
+          "unitCost": "900",
+          "quantity": "40",
+          "currency": "EUR"
+        },
+        {
+          "title": "Acoustic panels",
+          "description": "Call-floor sound treatment",
+          "unitCost": "6500",
+          "quantity": "1",
+          "currency": "EUR"
+        }
+      ]
+    },
+    {
+      "id": "fitout_tokyo",
+      "type": "facilities_manager",
+      "title": "Tokyo office fit-out",
+      "left": "300px",
+      "top": "220px",
+      "plannedStartOn": "2027-05-10",
+      "plannedEndOn": "2027-07-02",
+      "customRate": {
+        "amount": "7800",
+        "unit": "PER_HOUR",
+        "currency": "JPY"
+      },
+      "estimatedQuantity": "1440000",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "Workstations (Tokyo)",
+          "description": "Desk, chair, and headset per seat",
+          "unitCost": "140000",
+          "quantity": "30",
+          "currency": "JPY"
+        }
+      ]
+    },
+    {
+      "id": "fitout_cdmx",
+      "type": "facilities_manager",
+      "title": "Mexico City office fit-out",
+      "left": "300px",
+      "top": "360px",
+      "plannedStartOn": "2027-05-17",
+      "plannedEndOn": "2027-07-09",
+      "customRate": {
+        "amount": "650",
+        "unit": "PER_HOUR",
+        "currency": "MXN"
+      },
+      "estimatedQuantity": "1440000",
+      "estimatedQuantityUnit": "seconds",
+      "materials": [
+        {
+          "title": "Workstations (Mexico City)",
+          "description": "Desk, chair, and headset per seat",
+          "unitCost": "16000",
+          "quantity": "35",
+          "currency": "MXN"
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "type": "it_technician",
+      "title": "Telephony and network rollout",
+      "left": "560px",
+      "top": "220px",
+      "plannedStartOn": "2027-07-12",
+      "plannedEndOn": "2027-08-13",
+      "customRate": {
+        "amount": "75",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "1728000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "training",
+      "type": "trainer",
+      "title": "Agent training in three languages",
+      "left": "820px",
+      "top": "220px",
+      "plannedStartOn": "2027-08-16",
+      "plannedEndOn": "2027-09-03",
+      "customRate": {
+        "amount": "12000",
+        "unit": "PER_PROJECT",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "agents_madrid",
+      "type": "customer_service_agent",
+      "title": "Madrid agents (Spanish, English)",
+      "left": "1080px",
+      "top": "80px",
+      "plannedStartOn": "2027-09-06",
+      "plannedEndOn": "2027-10-29",
+      "customRate": {
+        "amount": "24",
+        "unit": "PER_HOUR",
+        "currency": "EUR"
+      },
+      "estimatedQuantity": "8640000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "agents_tokyo",
+      "type": "customer_service_agent",
+      "title": "Tokyo agents (Japanese, English)",
+      "left": "1080px",
+      "top": "220px",
+      "plannedStartOn": "2027-09-06",
+      "plannedEndOn": "2027-10-29",
+      "customRate": {
+        "amount": "3600",
+        "unit": "PER_HOUR",
+        "currency": "JPY"
+      },
+      "estimatedQuantity": "8640000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "agents_cdmx",
+      "type": "customer_service_agent",
+      "title": "Mexico City agents (Spanish, English)",
+      "left": "1080px",
+      "top": "360px",
+      "plannedStartOn": "2027-09-06",
+      "plannedEndOn": "2027-10-29",
+      "customRate": {
+        "amount": "310",
+        "unit": "PER_HOUR",
+        "currency": "MXN"
+      },
+      "estimatedQuantity": "8640000",
+      "estimatedQuantityUnit": "seconds"
+    },
+    {
+      "id": "translate",
+      "type": "llm_agent",
+      "title": "Translation and reply-drafting LLM",
+      "left": "1340px",
+      "top": "150px",
+      "plannedStartOn": "2027-09-06",
+      "plannedEndOn": "2027-10-29",
+      "customRate": {
+        "amount": "0.000004",
+        "unit": "PER_TOKEN",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "900000000",
+      "estimatedQuantityUnit": "tokens"
+    },
+    {
+      "id": "speech",
+      "type": "speech_service",
+      "title": "Speech-to-text for calls",
+      "left": "1340px",
+      "top": "290px",
+      "plannedStartOn": "2027-09-06",
+      "plannedEndOn": "2027-10-29",
+      "customRate": {
+        "amount": "0.9",
+        "unit": "PER_HOUR",
+        "currency": "USD"
+      },
+      "estimatedQuantity": "7200000",
+      "estimatedQuantityUnit": "seconds"
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-fitout_madrid-it",
+      "from": "fitout_madrid",
+      "to": "it",
+      "type": "resource_sharing",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-fitout_tokyo-it",
+      "from": "fitout_tokyo",
+      "to": "it",
+      "type": "resource_sharing",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-fitout_cdmx-it",
+      "from": "fitout_cdmx",
+      "to": "it",
+      "type": "resource_sharing",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-it-training",
+      "from": "it",
+      "to": "training",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-training-agents_madrid",
+      "from": "training",
+      "to": "agents_madrid",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-training-agents_tokyo",
+      "from": "training",
+      "to": "agents_tokyo",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-training-agents_cdmx",
+      "from": "training",
+      "to": "agents_cdmx",
+      "type": "data_flow",
+      "dependency": "FINISH_TO_START"
+    },
+    {
+      "id": "conn-translate-agents_madrid",
+      "from": "translate",
+      "to": "agents_madrid",
+      "type": "blue_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-translate-agents_tokyo",
+      "from": "translate",
+      "to": "agents_tokyo",
+      "type": "blue_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-translate-agents_cdmx",
+      "from": "translate",
+      "to": "agents_cdmx",
+      "type": "blue_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-speech-agents_tokyo",
+      "from": "speech",
+      "to": "agents_tokyo",
+      "type": "blue_flow",
+      "dependency": "CONCURRENT"
+    },
+    {
+      "id": "conn-pm-fitout_madrid",
+      "from": "pm",
+      "to": "fitout_madrid",
+      "type": "review",
+      "dependency": "CONCURRENT"
+    }
+  ]
+}

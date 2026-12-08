@@ -5,7 +5,7 @@ class PublishStandardRate
       type = NodeType.lock.find_by!(key: node_type_key, is_quanta: true)
       latest_effective_at = type.standard_rates.maximum(:effective_at)
       if latest_effective_at && effective_at <= latest_effective_at
-        raise ArgumentError, "effective_at must be later than the latest published version"
+        raise ArgumentError, I18n.t("rates.effective_at_not_later")
       end
       version = type.standard_rates.maximum(:version).to_i + 1
       type.standard_rates.create!(version: version, amount: amount, unit: unit,

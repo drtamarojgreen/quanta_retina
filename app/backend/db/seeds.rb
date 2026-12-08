@@ -1,26 +1,19 @@
-QUANTA_TYPES = %w[
-  quanta_porto quanta_synapse quanta_glia quanta_tissu quanta_alarma quanta_cerebra
-  quanta_cogno quanta_dorsa quanta_ethos quanta_lista quanta_memora quanta_occipita
-  quanta_pulsa quanta_quilida quanta_retina quanta_sensa quanta_serene
-].freeze
-
-OTHER_TYPES = %w[
-  reactome_layer rdf_knowledge_graph sparql_engine ml_pipeline tf_analytics
-  blender_pipeline pathway_viewer custom_3d_engine brain_connectome sorrel_ring
-  text_box logo background
-].freeze
-
-(QUANTA_TYPES + OTHER_TYPES).each do |key|
-  NodeType.find_or_create_by!(key: key) do |type|
-    type.label = key.split("_").map(&:capitalize).join(" ")
-    type.is_quanta = key.start_with?("quanta_")
-    type.allows_custom_rate = !type.is_quanta
-  end
-end
+# Upsert the component catalog (db/catalog.yml).
+CatalogLoader.load!
 
 if ENV["ADMIN_EMAIL"].present? && ENV["ADMIN_PASSWORD"].present?
   User.find_or_create_by!(email: ENV["ADMIN_EMAIL"].downcase) do |admin|
     admin.password = ENV.fetch("ADMIN_PASSWORD")
     admin.role = "admin"
   end
+end
+
+# Team chat rooms (formerly seeded by backend/seed.py).
+["General", "Blueprint Projects", "Development"].each do |name|
+  Chat::Room.find_or_create_by!(name: name)
+end
+
+# The demo chat account has a well-known login code, so it is never seeded in production.
+unless Rails.env.production?
+  Chat::User.find_or_create_by!(username: "Tamaro") { |user| user.user_code = "TJG-8F42-A91C" }
 end

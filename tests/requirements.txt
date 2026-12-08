@@ -1,0 +1,3 @@
+# Python dependencies for tests/test_interactions.py (Playwright for the demo).
+# Pinned to the release whose Chromium build the frontend e2e suite also uses.
+playwright==1.49.1

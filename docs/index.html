@@ -11,11 +11,24 @@
     <header>
         <h1>QuantaGraph Workflow Designer</h1>
         <div class="controls">
+            <button id="timeline-btn" aria-pressed="false">Timeline</button>
             <button id="export-btn">Export</button>
             <button id="import-btn">Import</button>
             <button id="execute-btn" class="execute">Execute</button>
         </div>
     </header>
+    <aside class="demo-features" aria-label="About this demo">
+        <strong>Static demo with sample data.</strong>
+        The project designer in <code>app/</code> adds:
+        <span>standard &amp; editable costs</span>
+        <span>agentic, human &amp; material resources</span>
+        <span>people by the hour or per project</span>
+        <span>planned dates &amp; a cost timeline</span>
+        <span>finish-first / concurrent dependencies</span>
+        <span>all-or-nothing import</span>
+        <span>team chat</span>
+        <a href="https://github.com/drtamarojgreen/quanta_retina/tree/main/app">Run the full app</a>
+    </aside>
     <main class="app-container">
         <aside class="palette">
             <h2>Components</h2>
@@ -47,6 +60,25 @@
             <div class="palette-node" draggable="true" data-node-type="custom_3d_engine">Custom 3D Engine</div>
             <div class="palette-node" draggable="true" data-node-type="brain_connectome">Brain Connectome</div>
             <div class="palette-node" draggable="true" data-node-type="sorrel_ring">SORREL/SDD Ring</div>
+            <h3>AI Services</h3>
+            <div class="palette-node" draggable="true" data-node-type="llm_agent">LLM Agent</div>
+            <div class="palette-node" draggable="true" data-node-type="speech_service">Speech Service</div>
+            <div class="palette-node" draggable="true" data-node-type="vision_model">Vision Model</div>
+            <h3>Human Resources</h3>
+            <div class="palette-node" draggable="true" data-node-type="civil_contractor">Civil Contractor</div>
+            <div class="palette-node" draggable="true" data-node-type="clinical_advisor">Clinical Advisor</div>
+            <div class="palette-node" draggable="true" data-node-type="customer_service_agent">Customer Service Agent</div>
+            <div class="palette-node" draggable="true" data-node-type="designer">Designer</div>
+            <div class="palette-node" draggable="true" data-node-type="electrician">Electrician</div>
+            <div class="palette-node" draggable="true" data-node-type="facilities_manager">Facilities Manager</div>
+            <div class="palette-node" draggable="true" data-node-type="human_reviewer">Human Reviewer</div>
+            <div class="palette-node" draggable="true" data-node-type="it_technician">IT Technician</div>
+            <div class="palette-node" draggable="true" data-node-type="procurement_officer">Procurement Officer</div>
+            <div class="palette-node" draggable="true" data-node-type="project_manager">Project Manager</div>
+            <div class="palette-node" draggable="true" data-node-type="researcher">Researcher</div>
+            <div class="palette-node" draggable="true" data-node-type="software_developer">Software Developer</div>
+            <div class="palette-node" draggable="true" data-node-type="traffic_engineer">Traffic Engineer</div>
+            <div class="palette-node" draggable="true" data-node-type="trainer">Trainer</div>
             <h3>Generic</h3>
             <div class="palette-node" draggable="true" data-node-type="text_box">Text Box</div>
             <div class="palette-node" draggable="true" data-node-type="logo">Logo</div>
@@ -57,6 +89,7 @@
                 <!-- SVG layer and workflow nodes will be appended here by JS -->
             </div>
         </section>
+        <section id="timeline-panel" class="timeline-panel hidden" aria-label="Plan timeline"></section>
         <aside id="properties-panel" class="properties-panel hidden">
             <h3>Properties</h3>
             <div id="properties-content">
